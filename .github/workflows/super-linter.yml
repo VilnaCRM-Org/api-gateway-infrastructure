@@ -1,4 +1,4 @@
-name: Static analysis
+name: Static analysis and fixers
 
 on:
   pull_request:
