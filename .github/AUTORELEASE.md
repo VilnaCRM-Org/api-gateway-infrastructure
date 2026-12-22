@@ -34,10 +34,10 @@ Once you are creating a new GitHub app, make sure to configure the following:
         Pull Requests to Read and Write.
     Check Install Only on this account.
 Once you have created the app, you need to install it on the repository you want to use it. Follow GitHub's guide on installing your apps to repositories you own.
-One more thing you need to do from the app's settings. Go to the app's settings and generate a new private key. Copy that private key to a safe place and then copy the app ID. You will need both values as repository secrets.
+One more thing you need to do from the app's settings. Go to the app's settings and generate a new private key. Copy that private key to a safe place and then copy the app ID. You will need both values as secrets of the `org-deploy-app` environment.
 You can easily find ID here(Settings > Application > configure your github APP > app settings > you can see app id)
 #### 2) The GitHub repository configuration
-Go to Settings > Secrets and Variables > Actions to create new secrets. Add one secret for the private key(VILNACRM_APP_PRIVATE_KEY) and another for the app ID(VILNACRM_APP_ID).
+Go to Settings > Environments and create the environment `org-deploy-app`. Allow deployment from the `main` branch only. Add one environment secret for the private key (VILNACRM_APP_PRIVATE_KEY) and another for the app ID (VILNACRM_APP_ID) there. The release and template-sync jobs declare `environment: org-deploy-app`, so only a job on `main` can read them. An environment secret wins over a repository or organisation secret of the same name.
 #### 3) Allow force push
 To configure the repository branch protection rules, go to Settings > Branches.
 Check the option to Allow force pushes and specify that the only allowed actor is the GitHub app you already installed.
